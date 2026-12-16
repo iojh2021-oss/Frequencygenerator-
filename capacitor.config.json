@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.iojh2021.freqgen",
+  "appName": "مولد فرکانس",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
