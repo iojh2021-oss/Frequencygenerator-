@@ -21,6 +21,8 @@ jobs:
           cp debug.keystore ~/.android/debug.keystore
       - run: npm install
       - run: npx cap add android
+      - name: Add background-playback service
+        run: python3 scripts/patch_android.py
       - run: npx cap sync android
       - name: Build debug APK
         run: |

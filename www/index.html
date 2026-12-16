@@ -1,68 +1,87 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<html lang="fa"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0f1420"><title>مولد فرکانس</title>
+<meta name="theme-color" content="#009688"><title>مولد فرکانس</title>
 <style>
-:root{--bg:#0f1420;--sf:#182033;--sf2:#212b42;--tx:#e8ecf6;--mt:#8b97b3;--ac:#4da3ff;--bd:#2c3752}
+:root{--bg:#212529;--sf:#2e333a;--bt:#3b4048;--tx:#f2f4f7;--mt:#9aa3af;--ac:#009688}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px system-ui,Roboto,Tahoma,sans-serif;overscroll-behavior:none}
-header{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--sf);font-size:17px}
-header span{font-size:12px;color:var(--mt)}
-main{height:calc(100% - 56px);overflow-y:auto;padding:10px 12px 170px}
-.card{background:var(--sf);border-radius:16px;padding:12px;margin-bottom:10px}
-canvas{width:100%;height:80px;display:block;border-radius:10px;background:#0a0e17}
-.fb{text-align:center;direction:ltr;font-size:46px;font-weight:700;margin-top:6px}.fb small{font-size:16px;color:var(--mt);margin-left:6px}
-.mt{color:var(--mt);font-size:12px;text-align:center;direction:ltr}.lb{display:flex;justify-content:space-between;color:var(--mt);font-size:13px;margin:10px 0 2px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips b{font-weight:400;padding:7px 12px;border:1px solid var(--bd);border-radius:18px}.chips b.on{background:var(--ac);color:#04121f;border-color:var(--ac)}
-button,input,select{font:inherit;color:var(--tx)}button{background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:8px 10px}
-input[type=number],input[type=text],select{background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:8px;width:100%}
-input[type=range]{width:100%;accent-color:var(--ac);margin:4px 0}
-.fr{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;direction:ltr;margin:6px 0}.fr button{padding:8px 0;font-size:13px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bar{height:6px;background:var(--sf2);border-radius:3px;margin-top:8px;overflow:hidden;direction:ltr}.bar i{display:block;height:100%;width:0;background:var(--ac)}
-.sw{display:flex;justify-content:space-between;align-items:center;padding:6px 0}.it{display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.it span{flex:1}.it small{color:var(--mt);direction:ltr}
-#fab{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:66px;height:66px;border-radius:50%;background:var(--ac);color:#04121f;font-size:28px;border:0;box-shadow:0 4px 14px #0008}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sf);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--bd)}
-nav button{flex:1;background:none;border:0;border-radius:0;padding:10px 0;color:var(--mt);font-size:12px}nav button.on{color:var(--ac)}nav button i{display:block;font-style:normal;font-size:20px}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px Roboto,system-ui,Tahoma,sans-serif;overscroll-behavior:none;overflow:hidden}
+body{display:flex;flex-direction:column;direction:ltr;user-select:none}
+#bar{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;position:relative}
+#bar h1{flex:1;margin:0 0 0 8px;font-size:22px;font-weight:400;color:var(--ac);letter-spacing:.5px}
+.ib{background:none;border:0;color:var(--tx);font-size:26px;padding:4px 10px;line-height:1}
+.pm{position:absolute;top:calc(52px + env(safe-area-inset-top));background:#343a44;border-radius:4px;box-shadow:0 4px 14px #000a;z-index:20;min-width:200px;direction:rtl}
+#m1{left:10px}#m2{right:10px}.pm button{display:block;width:100%;text-align:right;background:none;border:0;color:var(--tx);font-size:16px;padding:14px 18px}
+#cv{flex:1;min-height:120px;position:relative}canvas{width:100%;height:100%;display:block}
+#st{position:absolute;top:4px;left:0;right:0;text-align:center;color:var(--mt);font-size:12px;direction:rtl}
+#pr{position:absolute;bottom:0;left:16px;right:16px;height:4px;background:var(--bt);border-radius:2px;overflow:hidden}#pb{display:block;height:100%;width:0;background:var(--ac)}
+#ctl{padding:0 16px calc(12px + env(safe-area-inset-bottom))}
+.rb{width:46px;height:46px;border-radius:50%;border:0;background:var(--bt);color:var(--tx);font-size:18px;padding:0;display:flex;align-items:center;justify-content:center;transition:.2s;font-family:inherit}
+.rb.on{background:var(--ac)}
+#dial{position:relative;height:150px}#dial .rb{position:absolute;bottom:0}
+#dial #bLR{left:0;font-size:12px;font-weight:700}#dial #bX{right:0}#dial #bM{right:78px}#dial #bN{right:56px;bottom:56px}#dial #bT{right:0;bottom:78px}
+#dial.c #bM,#dial.c #bN,#dial.c #bT{opacity:0;pointer-events:none;transform:scale(.3)}
+.r2{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.vc{width:56px;text-align:center;font-size:13px}
+.fq{flex:1;text-align:center}#fr{font-size:clamp(34px,12vw,56px);font-weight:300;letter-spacing:1px}.hz{color:var(--ac);font-size:24px;margin-top:-4px}#nt{color:var(--mt);font-size:12px;height:16px}
+#sl{-webkit-appearance:none;appearance:none;width:100%;height:3px;background:var(--ac);border-radius:2px;margin:22px 0 12px}
+#sl::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ac)}
+.lm{display:flex;justify-content:space-between;font-size:14px}
+.r3{display:flex;align-items:center;justify-content:space-between;margin-top:16px}.tx{color:var(--ac);font-weight:700;font-size:20px;background:none;border:0;min-width:52px}
+.sm{width:34px;height:34px;background:var(--ac);font-size:24px;font-weight:700;color:#06201d}#fab{width:64px;height:64px;background:var(--ac);font-size:28px;color:#fff;box-shadow:0 3px 10px #0008}
+#sh{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;direction:rtl;z-index:30}
+.sc{width:100%;max-height:80vh;overflow-y:auto;background:var(--sf);border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));user-select:text}
+.sc h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:center}.cx{background:none;border:0;color:var(--mt);font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips b{font-weight:400;padding:7px 12px;border:1px solid #556;border-radius:18px}.chips b.on{background:var(--ac);border-color:var(--ac)}
+button,input,select{font:inherit;color:var(--tx)}.sc button{background:var(--bt);border:0;border-radius:10px;padding:9px 12px}
+input[type=number],input[type=text],select{background:var(--bt);border:0;border-radius:8px;padding:9px;width:100%}
+.sc input[type=range]{width:100%;accent-color:var(--ac);margin:6px 0}label{display:block;margin:8px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lb{display:flex;justify-content:space-between;color:var(--mt);font-size:13px;margin:8px 0 2px}
+.mt{color:var(--mt);font-size:12px;line-height:1.7}.sw{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.it{display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid #4446}.it span{flex:1}.it small{color:var(--mt);direction:ltr}
 </style></head><body>
-<header><b>مولد فرکانس</b><span id="st">آماده</span></header>
-<main>
-<section id="p0">
-<div class="card"><canvas id="sc"></canvas><div class="fb"><span id="fr">440</span><small>Hz</small></div><div class="mt" id="nt"></div><div class="bar" id="pr" hidden><i id="pb"></i></div></div>
-<div class="chips" id="md"><b data-m="tone">تک‌تُن</b><b data-m="beat">ضربان دوگوشی</b><b data-m="noise">نویز</b></div>
-<div class="card" id="tw"><div class="chips" id="wv"><b data-w="sine">سینوسی</b><b data-w="square">مربعی</b><b data-w="triangle">مثلثی</b><b data-w="sawtooth">دندانه‌ای</b></div>
-<input type="range" id="sl" min="0" max="1000">
-<div class="fr" id="fb"><button data-d="h">÷۲</button><button data-d="-100">−۱۰۰</button><button data-d="-10">−۱۰</button><button data-d="-1">−۱</button><button data-d="1">+۱</button><button data-d="10">+۱۰</button><button data-d="100">+۱۰۰</button><button data-d="x">×۲</button></div>
-<input type="number" id="nf" min="1" max="20000" step="any"><div class="chips" id="ps"></div></div>
-<div class="card" id="bt" hidden><div class="lb"><span>اختلاف دو گوش (ضربان)</span><b id="bv"></b></div><input type="range" id="be" min=".5" max="40" step=".5"><div class="mt">گوش چپ و راست با هدفون فرکانس متفاوت می‌شنوند. فرکانس بالا، فرکانس مرکزی است.</div></div>
-<div class="card" id="nz" hidden><div class="chips" id="nt2"><b data-n="white">سفید</b><b data-n="pink">صورتی</b><b data-n="brown">قهوه‌ای</b></div>
-<div class="chips" id="ft"><b data-f="none">بدون فیلتر</b><b data-f="lowpass">پایین‌گذر</b><b data-f="highpass">بالاگذر</b></div>
-<div class="lb"><span>فرکانس برش</span><b id="fcv"></b></div><input type="range" id="fc" min="40" max="16000"></div>
-<div class="card"><div class="lb"><span>حجم صدا</span><b id="vv"></b></div><input type="range" id="vo" min="0" max="1" step=".01">
-<div id="bw"><div class="lb"><span>تعادل چپ و راست</span><b id="bav"></b></div><input type="range" id="ba" min="-1" max="1" step=".05"></div></div>
-</section>
-<section id="p1" hidden><div class="card"><div class="sw"><span>جاروب فرکانس فعال</span><input type="checkbox" id="swo"></div>
-<div class="g2"><label>از (Hz)<input type="number" id="swa" min="1" max="20000"></label><label>تا (Hz)<input type="number" id="swb" min="1" max="20000"></label><label>مدت هر دور (ثانیه)<input type="number" id="swd" min="1" max="3600"></label><label>نوع<select id="swk"><option value="log">لگاریتمی</option><option value="lin">خطی</option></select></label></div>
-<div class="lb"><span>رفتار بعد از پایان هر دور</span></div><div class="chips" id="swm"><b data-s="restart">شروع دوباره از «از» (بدون برگشت)</b><b data-s="bounce">رفت و برگشت</b><b data-s="once">یک‌بار و ماندن</b></div>
-<div class="mt">برای پایین‌آمدن، «از» را بزرگ‌تر از «تا» بگذارید. جاروب فقط در حالت تک‌تُن کار می‌کند.</div></div></section>
-<section id="p2" hidden><div class="card"><label>تایمر خاموشی (دقیقه، ۰ یعنی بدون تایمر)<input type="number" id="tm" min="0" max="1440"></label>
-<div class="g2"><label>محو شدن ورود (ثانیه)<input type="number" id="fi" min="0" max="30" step=".1"></label><label>محو شدن خروج (ثانیه)<input type="number" id="fo" min="0" max="30" step=".1"></label></div>
-<div class="lb"><span>سقف ایمنی حجم</span><b id="cpv"></b></div><input type="range" id="cp" min=".05" max="1" step=".05"><div class="sw"><span>روشن ماندن صفحه هنگام پخش</span><input type="checkbox" id="wk"></div></div>
-<div class="card"><b>تست بلندگو</b><div class="chips"><button id="tl">چپ</button><button id="tr">راست</button><button id="tb">چپ، راست، هر دو</button></div><div class="mt">بوق ۱۰۰۰ هرتز برای بررسی سالم بودن هر دو کانال</div></div></section>
-<section id="p3" hidden><div class="card"><div class="g2"><input type="text" id="pn" placeholder="نام تنظیمات"><button id="psv">ذخیره تنظیمات فعلی</button></div><div id="pl"></div></div></section>
-</main>
-<button id="fab">▶</button>
-<nav><button data-p="0" class="on"><i>🎚</i>مولد</button><button data-p="1"><i>〰</i>جاروب</button><button data-p="2"><i>⚙</i>ابزار</button><button data-p="3"><i>★</i>ذخیره‌شده</button></nav>
+<div id="bar"><button class="ib" id="hb">☰</button><h1>مولد فرکانس</h1><button class="ib" id="kb">⋮</button>
+<div class="pm" id="m1" hidden><button data-o="s_swp">جاروب فرکانس</button><button data-o="s_mod">حالت‌ها و نویز</button><button data-o="s_set">ابزار و تنظیمات</button><button data-o="s_sav">ذخیره‌شده‌ها</button></div>
+<div class="pm" id="m2" hidden><button data-o="s_sav">ذخیره پریست فرکانس</button><button data-o="s_sav">بارگذاری پریست</button></div></div>
+<div id="cv"><canvas id="sc"></canvas><div id="st"></div><div id="pr" hidden><i id="pb"></i></div></div>
+<div id="ctl">
+<div id="dial"><button class="rb" id="bLR">L·R</button><button class="rb" id="bT">⏱</button><button class="rb" id="bN">♪</button><button class="rb" id="bM">≋</button><button class="rb on" id="bX">✕</button></div>
+<div class="r2"><div class="vc"><button class="rb" id="bV">🔊</button><div id="vp"></div></div>
+<div class="fq" id="fq"><div id="fr">440</div><div class="hz">Hz</div><div id="nt"></div></div><button class="rb" id="wb">∿</button></div>
+<input type="range" id="sl" min="0" max="1000"><div class="lm"><span id="lo"></span><span id="hi"></span></div>
+<div class="r3"><button class="tx" id="bh">÷2</button><button class="rb sm" id="bmn">−</button><button class="rb" id="fab">▶</button><button class="rb sm" id="bpl">+</button><button class="tx" id="bx2">x2</button></div></div>
+<div id="sh" hidden>
+<div class="sc" id="s_mod"><h3>حالت‌ها و نویز<button class="cx">✕</button></h3><div class="chips" id="md"><b data-m="tone">تک‌تُن</b><b data-m="beat">ضربان دوگوشی</b><b data-m="noise">نویز</b></div>
+<div id="wvw"><div class="lb"><span>نوع موج</span></div><div class="chips" id="wv"><b data-w="sine">سینوسی</b><b data-w="square">مربعی</b><b data-w="triangle">مثلثی</b><b data-w="sawtooth">دندانه‌ای</b></div></div>
+<div id="bt" hidden><div class="lb"><span>اختلاف دو گوش (ضربان)</span><b id="bv"></b></div><input type="range" id="be" min=".5" max="40" step=".5"><div class="mt">با هدفون: گوش چپ و راست فرکانس متفاوت می‌شنوند. فرکانس اصلی، مرکز آن‌هاست.</div></div>
+<div id="nz" hidden><div class="chips" id="nt2"><b data-n="white">سفید</b><b data-n="pink">صورتی</b><b data-n="brown">قهوه‌ای</b></div><div class="chips" id="ft"><b data-f="none">بدون فیلتر</b><b data-f="lowpass">پایین‌گذر</b><b data-f="highpass">بالاگذر</b></div><div class="lb"><span>فرکانس برش</span><b id="fcv"></b></div><input type="range" id="fc" min="40" max="16000"></div></div>
+<div class="sc" id="s_nts"><h3>فرکانس و نت<button class="cx">✕</button></h3><input type="number" id="nf" min="1" max="22000" step="any"><div class="chips" id="ps"></div><div class="lb"><span>انتخاب نت</span></div><div class="g2"><select id="ns"></select><select id="no"></select></div></div>
+<div class="sc" id="s_bal"><h3>تعادل چپ و راست<button class="cx">✕</button></h3><div id="bw"><div class="lb"><span></span><b id="bav"></b></div><input type="range" id="ba" min="-1" max="1" step=".05"></div><div class="mt" id="bwn" hidden>تعادل فقط در حالت تک‌تُن کار می‌کند.</div></div>
+<div class="sc" id="s_vol"><h3>حجم صدا<button class="cx">✕</button></h3><div class="lb"><span></span><b id="vv"></b></div><input type="range" id="vo" min="0" max="1" step=".01"></div>
+<div class="sc" id="s_tmr"><h3>تایمر و محو شدن<button class="cx">✕</button></h3><label>تایمر خاموشی (دقیقه، ۰ یعنی بدون تایمر)<input type="number" id="tm" min="0" max="1440"></label><div class="g2"><label>محو شدن ورود (ثانیه)<input type="number" id="fi" min="0" max="30" step=".1"></label><label>محو شدن خروج (ثانیه)<input type="number" id="fo" min="0" max="30" step=".1"></label></div><div class="mt">تایمر از لحظه شروع پخش حساب می‌شود و در پس‌زمینه هم کار می‌کند.</div></div>
+<div class="sc" id="s_swp"><h3>جاروب فرکانس<button class="cx">✕</button></h3><div class="sw"><span>جاروب فعال</span><input type="checkbox" id="swo"></div>
+<div class="g2"><label>از (Hz)<input type="number" id="swa" min="1" max="22000"></label><label>تا (Hz)<input type="number" id="swb" min="1" max="22000"></label><label>مدت هر دور (ثانیه)<input type="number" id="swd" min="1" max="3600"></label><label>نوع<select id="swk"><option value="log">لگاریتمی</option><option value="lin">خطی</option></select></label></div>
+<div class="lb"><span>بعد از پایان هر دور</span></div><div class="chips" id="swm"><b data-s="restart">شروع دوباره از «از» (بدون برگشت)</b><b data-s="bounce">رفت و برگشت</b><b data-s="once">یک‌بار و ماندن</b></div>
+<div class="mt">برای پایین‌آمدن، «از» را بزرگ‌تر از «تا» بگذارید. جاروب فقط در حالت تک‌تُن کار می‌کند.</div></div>
+<div class="sc" id="s_set"><h3>ابزار و تنظیمات<button class="cx">✕</button></h3><b>تست بلندگو</b><div class="chips"><button id="tl">چپ</button><button id="tr">راست</button><button id="tb">چپ، راست، هر دو</button></div>
+<b>آزمون‌های سریع</b><div class="chips"><button id="q1">تست شنوایی بالا (۸ تا ۲۲ کیلوهرتز)</button><button id="q2">تست باس (۲۰ تا ۲۰۰ هرتز)</button><button id="q3">تخلیه آب بلندگو (۱۶۵ هرتز)</button></div>
+<b>تنظیمات</b><div class="g2"><label>حداقل اسلایدر<input type="number" id="smin" min="1"></label><label>حداکثر اسلایدر<input type="number" id="smax" max="22000"></label><label>مقیاس اسلایدر<select id="scl"><option value="log">لگاریتمی</option><option value="lin">خطی</option></select></label><label>گام دکمه + و −<input type="number" id="stp" min=".01" step="any"></label><label>اعشار<select id="dec"><option value="0">بدون اعشار</option><option value="1">دو رقم اعشار</option></select></label><label>پخش در پس‌زمینه<select id="bgp"><option value="1">ادامه یابد</option><option value="0">قطع شود</option></select></label></div>
+<div class="lb"><span>سقف ایمنی حجم</span><b id="cpv"></b></div><input type="range" id="cp" min=".05" max="1" step=".05"><div class="sw"><span>روشن ماندن صفحه هنگام پخش</span><input type="checkbox" id="wk"></div>
+<div class="mt">برای پخش بی‌وقفه در پس‌زمینه، در تنظیمات اندروید بهینه‌سازی باتری این برنامه را «بدون محدودیت» بگذارید.</div></div>
+<div class="sc" id="s_sav"><h3>ذخیره‌شده‌ها<button class="cx">✕</button></h3><div class="g2"><input type="text" id="pn" placeholder="نام تنظیمات"><button id="psv">ذخیره تنظیمات فعلی</button></div><div id="pl"></div></div>
+</div>
 <script>
 (()=>{'use strict';
 const $=i=>document.getElementById(i),qa=s=>[...document.querySelectorAll(s)],cl=(x,a,b)=>Math.min(b,Math.max(a,x)),fx1=n=>(Math.round(n*100)/100).toString();
-const D0={mode:'tone',wave:'sine',f:440,vol:.3,bal:0,beat:10,noise:'white',flt:'none',fc:2000,sw:{on:false,a:2000,b:200,d:10,k:'log',m:'restart'},tm:0,fin:.3,fout:.5,cap:.8,wake:true};
-let D=JSON.parse(JSON.stringify(D0));try{const s=JSON.parse(localStorage.getItem('fg1'));if(s)D=Object.assign(D,s,{sw:Object.assign(D.sw,s.sw||{})})}catch(e){}
+const D0={mode:'tone',wave:'sine',f:440,vol:.3,bal:0,beat:10,noise:'white',flt:'none',fc:2000,sw:{on:false,a:2000,b:200,d:10,k:'log',m:'restart'},tm:0,fin:.3,fout:.5,cap:.8,wake:true,smin:1,smax:22000,scale:'log',step:1,dec:0,bg:1};
+let D=JSON.parse(JSON.stringify(D0));try{const s=JSON.parse(localStorage.getItem('fg2'));if(s)D=Object.assign(D,s,{sw:Object.assign(D.sw,s.sw||{})})}catch(e){}
 let P=[];try{P=JSON.parse(localStorage.getItem('fgp'))||[]}catch(e){}
-const sv=()=>{try{localStorage.setItem('fg1',JSON.stringify(D))}catch(e){}},svp=()=>{try{localStorage.setItem('fgp',JSON.stringify(P))}catch(e){}};
+const sv=()=>{try{localStorage.setItem('fg2',JSON.stringify(D))}catch(e){}},svp=()=>{try{localStorage.setItem('fgp',JSON.stringify(P))}catch(e){}};
 let ctx,mg,duck,flt,lim,an,V=[],on=false,cyc=[],stopAt=0,wl=null,nb={};
 const NN=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],sw=()=>D.sw.on&&D.mode=='tone',vol=()=>D.vol*D.cap;
 const note=f=>{const n=Math.round(12*Math.log2(f/440)+69),c=Math.round(1200*Math.log2(f/(440*Math.pow(2,(n-69)/12))));return NN[((n%12)+12)%12]+(Math.floor(n/12)-1)+' '+(c>=0?'+':'')+c+'¢'};
-const p2f=p=>Math.round(Math.pow(20000,p/1000)*100)/100,f2p=f=>Math.log(f)/Math.log(20000)*1000;
+const p2f=p=>D.scale=='log'?D.smin*Math.pow(D.smax/D.smin,p/1000):D.smin+(D.smax-D.smin)*p/1000,f2p=f=>cl(D.scale=='log'?Math.log(f/D.smin)/Math.log(D.smax/D.smin)*1000:(f-D.smin)/(D.smax-D.smin)*1000,0,1000);
+const bgp=()=>{try{return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Bg}catch(e){}};
+const bgOn=()=>{const p=bgp();if(p&&D.bg)p.start({text:D.mode=='noise'?D.noise:fx1(D.f)+' Hz'}).catch(()=>{})},bgOff=()=>{const p=bgp();if(p)p.stop().catch(()=>{})};
 function init(){if(ctx)return;ctx=new(window.AudioContext||window.webkitAudioContext)();mg=ctx.createGain();mg.gain.value=0;duck=ctx.createGain();flt=ctx.createBiquadFilter();lim=ctx.createDynamicsCompressor();an=ctx.createAnalyser();an.fftSize=1024;
 duck.connect(flt);flt.connect(mg);mg.connect(lim);lim.connect(an);an.connect(ctx.destination)}
 function nbuf(k){if(nb[k])return nb[k];const n=ctx.sampleRate*4,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);let a=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
@@ -70,55 +89,76 @@ for(let i=0;i<n;i++){const w=Math.random()*2-1;if(k=='white')d[i]=w*.5;else if(k
 const e=Math.floor(ctx.sampleRate*.05);for(let i=0;i<e;i++){const g=i/e;d[i]*=g;d[n-1-i]*=g}return nb[k]=b}
 function fx(){if(!flt)return;const t=ctx.currentTime;if(D.mode=='noise'&&D.flt!='none'){flt.type=D.flt;flt.frequency.setTargetAtTime(D.fc,t,.02)}else flt.type='allpass'}
 const fOf=v=>D.f+v.o*D.beat;
-function build(){const mk=(n,pan,o)=>{const p=ctx.createStereoPanner();p.pan.value=pan;n.connect(p);p.connect(duck);n.start();return{n,p,o}};
+function build(){const mk=(n,pan,o)=>{const p=ctx.createStereoPanner();p.pan.value=pan;n.connect(p);p.connect(duck);n.start();if(stopAt)n.stop(stopAt+.3);return{n,p,o}};
 if(D.mode=='noise'){const s=ctx.createBufferSource();s.buffer=nbuf(D.noise);s.loop=true;V=[mk(s,0,0)]}
 else{const o=()=>{const x=ctx.createOscillator();x.type=D.wave;return x};V=D.mode=='beat'?[mk(o(),-1,-.5),mk(o(),1,.5)]:[mk(o(),D.bal,0)]}}
 function drop(old){setTimeout(()=>old.forEach(v=>{try{v.n.stop();v.n.disconnect();v.p.disconnect()}catch(e){}}),160)}
-function rebuild(){if(!on)return;const t=ctx.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(mg.gain.value,t);mg.gain.linearRampToValueAtTime(0,t+.05);const old=V;V=[];setTimeout(()=>{drop(old);if(!on)return;build();fx();applyF();const t2=ctx.currentTime;mg.gain.cancelScheduledValues(t2);mg.gain.setValueAtTime(0,t2);mg.gain.linearRampToValueAtTime(vol(),t2+.05)},70)}
-function cyc1(t0,a,b){const f=V[0].n.frequency,d=Math.max(.5,D.sw.d);a=cl(a,1,20000);b=cl(b,1,20000);f.setValueAtTime(a,t0);D.sw.k=='log'?f.exponentialRampToValueAtTime(b,t0+d):f.linearRampToValueAtTime(b,t0+d);cyc.push({s:t0,e:t0+d,a,b,k:D.sw.k});if(cyc.length>4)cyc.shift()}
+function stopSched(){if(stopAt){const o=Math.max(.05,D.fout);mg.gain.setValueAtTime(vol(),Math.max(ctx.currentTime+.05,stopAt-o));mg.gain.linearRampToValueAtTime(0,stopAt)}}
+function gv(){if(!on)return;const t=ctx.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setTargetAtTime(vol(),t,.02);stopSched()}
+function rebuild(){if(!on)return;const t=ctx.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(mg.gain.value,t);mg.gain.linearRampToValueAtTime(0,t+.05);const old=V;V=[];setTimeout(()=>{drop(old);if(!on)return;build();fx();applyF();const t2=ctx.currentTime;mg.gain.cancelScheduledValues(t2);mg.gain.setValueAtTime(0,t2);mg.gain.linearRampToValueAtTime(vol(),t2+.05);stopSched()},70)}
+function cyc1(t0,a,b){const f=V[0].n.frequency,d=Math.max(.5,D.sw.d);a=cl(a,1,22000);b=cl(b,1,22000);f.setValueAtTime(a,t0);D.sw.k=='log'?f.exponentialRampToValueAtTime(b,t0+d):f.linearRampToValueAtTime(b,t0+d);cyc.push({s:t0,e:t0+d,a,b,k:D.sw.k})}
+function sched(){if(!on||!sw()||!V.length)return;const t=ctx.currentTime,look=document.hidden?150:.4,m=D.sw.m;cyc=cyc.filter(c=>c.e>t-3);let c=cyc[cyc.length-1],g=0;if(m=='once')return;
+while(c&&c.e<t+look&&g++<400){if(m=='restart'){const J=c.e,dg=duck.gain;dg.setValueAtTime(1,J-.012);dg.linearRampToValueAtTime(0,J-.002);dg.setValueAtTime(0,J+.004);dg.linearRampToValueAtTime(1,J+.016);cyc1(J+.004,D.sw.a,D.sw.b)}else cyc1(c.e,c.b,c.a);c=cyc[cyc.length-1]}}
 function applyF(){if(!on||!V.length)return;const t=ctx.currentTime;cyc=[];duck.gain.cancelScheduledValues(t);duck.gain.setValueAtTime(1,t);
 V.forEach(v=>{if(!v.n.frequency)return;v.n.frequency.cancelScheduledValues(t);v.n.frequency.setValueAtTime(v.n.frequency.value,t);if(!sw())v.n.frequency.setTargetAtTime(fOf(v),t,.01)});
-if(sw())cyc1(t+.02,D.sw.a,D.sw.b)}
+if(sw()){cyc1(t+.02,D.sw.a,D.sw.b);sched()}}
 async function wake(){try{if(D.wake&&navigator.wakeLock&&!wl)wl=await navigator.wakeLock.request('screen')}catch(e){wl=null}}
 function unwake(){try{wl&&wl.release()}catch(e){}wl=null}
-function play(){init();ctx.resume();build();fx();on=true;const t=ctx.currentTime;V.forEach(v=>v.n.frequency&&(v.n.frequency.value=fOf(v)));duck.gain.cancelScheduledValues(t);duck.gain.value=1;
-mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(0,t);mg.gain.linearRampToValueAtTime(vol(),t+Math.max(.04,D.fin));applyF();stopAt=D.tm>0?t+D.tm*60:0;wake();ui()}
-function stop(){if(!on)return;const t=ctx.currentTime,o=Math.max(.05,D.fout);on=false;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(mg.gain.value,t);mg.gain.linearRampToValueAtTime(0,t+o);const old=V;V=[];setTimeout(()=>drop(old),o*1000);unwake();ui()}
-setInterval(()=>{if(!on)return;const t=ctx.currentTime;if(stopAt&&t>=stopAt-Math.max(.05,D.fout)){stopAt=0;stop();return}
-if(sw()&&cyc.length){const c=cyc[cyc.length-1];if(t>=c.e-.25&&!c.n){c.n=1;const m=D.sw.m;if(m=='restart'){const J=c.e,g=duck.gain;g.setValueAtTime(1,J-.012);g.linearRampToValueAtTime(0,J-.002);g.setValueAtTime(0,J+.004);g.linearRampToValueAtTime(1,J+.016);cyc1(J+.004,D.sw.a,D.sw.b)}else if(m=='bounce')cyc1(c.e,c.b,c.a)}}},40);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on)wake()});
-function setF(f,fromSl){D.f=cl(Math.round(f*100)/100||1,1,20000);if(!fromSl)$('sl').value=f2p(D.f);$('nf').value=D.f;if(!(on&&sw())){$('fr').textContent=fx1(D.f);$('nt').textContent=note(D.f)}if(on&&!sw())applyF();sv()}
-function ui(){$('fab').textContent=on?'■':'▶';$('st').textContent=on?(D.mode=='noise'?'نویز':fx1(D.f)+' Hz')+' در حال پخش':'آماده';$('pr').hidden=!(on&&sw())}
+function play(){init();ctx.resume();const t=ctx.currentTime;stopAt=D.tm>0?t+D.tm*60:0;build();fx();on=true;V.forEach(v=>v.n.frequency&&(v.n.frequency.value=fOf(v)));duck.gain.cancelScheduledValues(t);duck.gain.value=1;
+mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(0,t);mg.gain.linearRampToValueAtTime(vol(),t+Math.max(.04,D.fin));stopSched();applyF();wake();bgOn();ui()}
+function stop(){if(!on)return;const t=ctx.currentTime,o=Math.max(.05,D.fout);on=false;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(mg.gain.value,t);mg.gain.linearRampToValueAtTime(0,t+o);const old=V;V=[];setTimeout(()=>drop(old),o*1000);stopAt=0;unwake();bgOff();ui()}
+setInterval(()=>{if(!on)return;if(ctx.state!='running')ctx.resume();const t=ctx.currentTime;if(stopAt&&t>=stopAt-.05){stop();return}sched()},40);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(on&&!D.bg)stop();else sched()}else if(on){wake();if(ctx.state!='running')ctx.resume()}});
+function setF(f,fromSl){D.f=cl(+(+f).toFixed(D.dec?2:0)||1,1,22000);if(!fromSl)$('sl').value=f2p(D.f);$('nf').value=D.f;if(!(on&&sw())){$('fr').textContent=fx1(D.f);$('nt').textContent=note(D.f)}
+if(on&&!sw()){const t=ctx.currentTime;V.forEach(v=>v.n.frequency&&v.n.frequency.setTargetAtTime(fOf(v),t,.01))}sv()}
+function ui(){$('fab').textContent=on?'■':'▶';$('st').textContent=on?(D.mode=='noise'?'نویز':fx1(D.f)+' Hz')+' در حال پخش':'';$('pr').hidden=!(on&&sw())}
 function sync(){qa('#md b').forEach(b=>b.className=b.dataset.m==D.mode?'on':'');qa('#wv b').forEach(b=>b.className=b.dataset.w==D.wave?'on':'');qa('#nt2 b').forEach(b=>b.className=b.dataset.n==D.noise?'on':'');qa('#ft b').forEach(b=>b.className=b.dataset.f==D.flt?'on':'');qa('#swm b').forEach(b=>b.className=b.dataset.s==D.sw.m?'on':'');
-$('tw').hidden=D.mode=='noise';$('nz').hidden=D.mode!='noise';$('bt').hidden=D.mode!='beat';$('bw').hidden=D.mode!='tone';$('be').value=D.beat;$('bv').textContent=D.beat+' Hz';$('vo').value=D.vol;$('vv').textContent=Math.round(D.vol*100)+'%';
+$('wvw').hidden=D.mode=='noise';$('nz').hidden=D.mode!='noise';$('bt').hidden=D.mode!='beat';$('bw').hidden=D.mode!='tone';$('bwn').hidden=D.mode=='tone';$('be').value=D.beat;$('bv').textContent=D.beat+' Hz';$('vo').value=D.vol;$('vv').textContent=Math.round(D.vol*100)+'%';$('vp').textContent=Math.round(D.vol*100)+'%';
 $('ba').value=D.bal;$('bav').textContent=D.bal<0?'چپ '+Math.round(-D.bal*100)+'%':D.bal>0?'راست '+Math.round(D.bal*100)+'%':'وسط';$('fc').value=D.fc;$('fcv').textContent=D.fc+' Hz';$('nf').value=D.f;$('sl').value=f2p(D.f);
 $('swo').checked=D.sw.on;$('swa').value=D.sw.a;$('swb').value=D.sw.b;$('swd').value=D.sw.d;$('swk').value=D.sw.k;$('tm').value=D.tm;$('fi').value=D.fin;$('fo').value=D.fout;$('cp').value=D.cap;$('cpv').textContent=Math.round(D.cap*100)+'%';$('wk').checked=D.wake;
-$('fr').textContent=fx1(D.f);$('nt').textContent=note(D.f);ui()}
-const chip=(sel,key,fn)=>qa(sel).forEach(b=>b.onclick=()=>{fn(b);sync();sv()});
-chip('#md b','m',b=>{D.mode=b.dataset.m;rebuild();fx()});chip('#wv b','w',b=>{D.wave=b.dataset.w;V.forEach(v=>v.n.type=D.wave)});chip('#nt2 b','n',b=>{D.noise=b.dataset.n;rebuild()});chip('#ft b','f',b=>{D.flt=b.dataset.f;fx()});
-chip('#swm b','s',b=>{D.sw.m=b.dataset.s;applyF()});
+$('smin').value=D.smin;$('smax').value=D.smax;$('scl').value=D.scale;$('stp').value=D.step;$('dec').value=D.dec;$('bgp').value=D.bg;$('lo').textContent=D.smin+'Hz';$('hi').textContent=D.smax+'Hz';
+$('wb').textContent=({sine:'∿',square:'⊓',sawtooth:'◢',triangle:'△'})[D.wave];$('wb').style.opacity=D.mode=='noise'?.4:1;$('fr').textContent=fx1(D.f);$('nt').textContent=note(D.f);ui()}
+const chip=(sel,fn)=>qa(sel).forEach(b=>b.onclick=()=>{fn(b);sync();sv()});
+chip('#md b',b=>{D.mode=b.dataset.m;rebuild();fx()});chip('#wv b',b=>{D.wave=b.dataset.w;V.forEach(v=>v.n.type=D.wave)});chip('#nt2 b',b=>{D.noise=b.dataset.n;rebuild()});chip('#ft b',b=>{D.flt=b.dataset.f;fx()});chip('#swm b',b=>{D.sw.m=b.dataset.s;applyF()});
 $('sl').oninput=e=>setF(p2f(+e.target.value),1);$('nf').onchange=e=>setF(+e.target.value);
-qa('#fb button').forEach(b=>b.onclick=()=>{const d=b.dataset.d;setF(d=='h'?D.f/2:d=='x'?D.f*2:D.f+ +d)});
-[100,174,261.63,432,440,528,1000,2000,4000,8000,10000,15000,16000,18000,20000].forEach(f=>{const b=document.createElement('b');b.textContent=f;b.onclick=()=>setF(f);$('ps').append(b)});
-$('vo').oninput=e=>{D.vol=+e.target.value;$('vv').textContent=Math.round(D.vol*100)+'%';if(on)mg.gain.setTargetAtTime(vol(),ctx.currentTime,.02);sv()};
+$('bh').onclick=()=>setF(D.f/2);$('bx2').onclick=()=>setF(D.f*2);
+function hold(id,dir){const b=$(id);let tm,iv;const go=()=>setF(D.f+dir*D.step),end=()=>{clearTimeout(tm);clearInterval(iv)};b.onpointerdown=e=>{e.preventDefault();go();tm=setTimeout(()=>iv=setInterval(go,70),350)};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,end))}
+hold('bmn',-1);hold('bpl',1);
+[100,174,261.63,432,440,528,1000,2000,4000,8000,10000,15000,16000,18000,22000].forEach(f=>{const b=document.createElement('b');b.textContent=f;b.onclick=()=>setF(f);$('ps').append(b)});
+$('vo').oninput=e=>{D.vol=+e.target.value;$('vv').textContent=$('vp').textContent=Math.round(D.vol*100)+'%';gv();sv()};
 $('ba').oninput=e=>{D.bal=+e.target.value;sync();V.forEach(v=>v.p.pan.value=D.mode=='tone'?D.bal:v.p.pan.value);sv()};
 $('be').oninput=e=>{D.beat=+e.target.value;$('bv').textContent=D.beat+' Hz';applyF();sv()};
 $('fc').oninput=e=>{D.fc=+e.target.value;$('fcv').textContent=D.fc+' Hz';fx();sv()};
-$('cp').oninput=e=>{D.cap=+e.target.value;$('cpv').textContent=Math.round(D.cap*100)+'%';if(on)mg.gain.setTargetAtTime(vol(),ctx.currentTime,.02);sv()};
-const num=(id,fn)=>$(id).onchange=e=>{fn(+e.target.value);sync();sv();applyF()};
-num('swa',v=>D.sw.a=cl(v||1,1,20000));num('swb',v=>D.sw.b=cl(v||1,1,20000));num('swd',v=>D.sw.d=cl(v||10,1,3600));num('tm',v=>D.tm=cl(v||0,0,1440));num('fi',v=>D.fin=cl(v||0,0,30));num('fo',v=>D.fout=cl(v||0,0,30));
+$('cp').oninput=e=>{D.cap=+e.target.value;$('cpv').textContent=Math.round(D.cap*100)+'%';gv();sv()};
+const num=(id,fn)=>$(id).onchange=e=>{fn(+e.target.value);sync();sv();applyF()},sel=(id,fn)=>$(id).onchange=e=>{fn(e.target.value);sync();sv()};
+num('swa',v=>D.sw.a=cl(v||1,1,22000));num('swb',v=>D.sw.b=cl(v||1,1,22000));num('swd',v=>D.sw.d=cl(v||10,1,3600));num('tm',v=>D.tm=cl(v||0,0,1440));num('fi',v=>D.fin=cl(v||0,0,30));num('fo',v=>D.fout=cl(v||0,0,30));
+num('smin',v=>D.smin=cl(v||1,1,D.smax-1));num('smax',v=>D.smax=cl(v||22000,D.smin+1,22000));num('stp',v=>D.step=v>0?v:1);
+sel('scl',v=>D.scale=v);sel('dec',v=>{D.dec=+v;setF(D.f)});sel('bgp',v=>{D.bg=+v;if(on)D.bg?bgOn():bgOff()});
 $('swo').onchange=e=>{D.sw.on=e.target.checked;applyF();ui();sv()};$('swk').onchange=e=>{D.sw.k=e.target.value;applyF();sv()};$('wk').onchange=e=>{D.wake=e.target.checked;on&&(D.wake?wake():unwake());sv()};
 $('fab').onclick=()=>on?stop():play();
-qa('nav button').forEach(b=>b.onclick=()=>{qa('nav button').forEach(x=>x.className=x==b?'on':'');for(let i=0;i<4;i++)$('p'+i).hidden=i!=+b.dataset.p});
+$('wb').onclick=()=>{const w=['sine','square','sawtooth','triangle'];D.wave=w[(w.indexOf(D.wave)+1)%4];V.forEach(v=>v.n.type=D.wave);sync();sv()};
+['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'].forEach((n,i)=>$('ns').add(new Option(n,i)));for(let i=0;i<=9;i++)$('no').add(new Option('اکتاو '+i,i));$('ns').value=9;$('no').value=4;
+const nf=()=>setF(440*Math.pow(2,(12*(+$('no').value+1)+ +$('ns').value-69)/12));$('ns').onchange=nf;$('no').onchange=nf;
+const quick=(d,w)=>()=>{if(on)stop();Object.assign(D,d);Object.assign(D.sw,w);sync();sv();$('sh').hidden=true;setTimeout(play,250)};
+$('q1').onclick=quick({mode:'tone',wave:'sine'},{on:true,a:8000,b:22000,d:40,k:'lin',m:'once'});$('q2').onclick=quick({mode:'tone',wave:'sine'},{on:true,a:20,b:200,d:40,k:'log',m:'once'});$('q3').onclick=quick({mode:'tone',wave:'sine',f:165,vol:1},{on:false});
 function beep(pan,t0){const o=ctx.createOscillator(),g=ctx.createGain(),p=ctx.createStereoPanner();o.frequency.value=1000;p.pan.value=pan;o.connect(g);g.connect(p);p.connect(lim);const a=.3*D.cap;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a,t0+.03);g.gain.setValueAtTime(a,t0+.5);g.gain.linearRampToValueAtTime(0,t0+.55);o.start(t0);o.stop(t0+.6)}
 const bp=a=>{init();ctx.resume();const t=ctx.currentTime+.05;a.forEach(([p,d])=>beep(p,t+d))};$('tl').onclick=()=>bp([[-1,0]]);$('tr').onclick=()=>bp([[1,0]]);$('tb').onclick=()=>bp([[-1,0],[1,.9],[0,1.8]]);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function rp(){$('pl').innerHTML=P.map((p,i)=>`<div class="it"><span>${esc(p.n)}</span><small>${p.d.mode=='noise'?p.d.noise:fx1(p.d.f)+'Hz'}</small><button data-l="${i}">بارگذاری</button><button data-x="${i}">حذف</button></div>`).join('')||'<div class="mt">هنوز چیزی ذخیره نشده</div>'}
 $('psv').onclick=()=>{const n=$('pn').value.trim()||('تنظیم '+(P.length+1)),d=JSON.parse(JSON.stringify(D));d.tm=0;P.push({n,d});svp();$('pn').value='';rp()};
-$('pl').onclick=e=>{const l=e.target.dataset.l,x=e.target.dataset.x;if(l!=null){const was=on;if(on)stop();D=Object.assign({},D,JSON.parse(JSON.stringify(P[l].d)));sync();sv();if(was)setTimeout(play,300)}else if(x!=null){P.splice(x,1);svp();rp()}};
+$('pl').onclick=e=>{const l=e.target.dataset.l,x=e.target.dataset.x;if(l!=null){const was=on;if(on)stop();D=Object.assign({},D,JSON.parse(JSON.stringify(P[l].d)));sync();sv();$('sh').hidden=true;if(was)setTimeout(play,300)}else if(x!=null){P.splice(x,1);svp();rp()}};
+// sheets, menus, dial
+const openS=id=>{qa('.sc').forEach(x=>x.hidden=x.id!=id);$('sh').hidden=false;$('m1').hidden=$('m2').hidden=true};
+$('sh').onclick=e=>{if(e.target==$('sh'))$('sh').hidden=true};qa('.cx').forEach(b=>b.onclick=()=>$('sh').hidden=true);
+[['bLR','s_bal'],['bV','s_vol'],['bT','s_tmr'],['bN','s_nts'],['bM','s_mod'],['fq','s_nts']].forEach(([b,s])=>$(b).onclick=()=>openS(s));
+qa('.pm button').forEach(b=>b.onclick=()=>openS(b.dataset.o));
+$('hb').onclick=e=>{e.stopPropagation();$('m2').hidden=true;$('m1').hidden=!$('m1').hidden};$('kb').onclick=e=>{e.stopPropagation();$('m1').hidden=true;$('m2').hidden=!$('m2').hidden};
+document.addEventListener('click',()=>{$('m1').hidden=$('m2').hidden=true});
+$('bX').onclick=()=>{const c=$('dial').classList.toggle('c');$('bX').textContent=c?'＋':'✕'};
+// scope
 const sc=$('sc'),g=sc.getContext('2d');
-function draw(){const r=sc.getBoundingClientRect(),k=devicePixelRatio||1;if(sc.width!=Math.round(r.width*k)){sc.width=Math.round(r.width*k);sc.height=Math.round(r.height*k)}g.clearRect(0,0,sc.width,sc.height);g.strokeStyle='#4da3ff';g.lineWidth=2*k;g.beginPath();
-if(on&&an){const a=new Uint8Array(an.fftSize);an.getByteTimeDomainData(a);let s=0;for(let i=1;i<a.length/2;i++)if(a[i-1]<128&&a[i]>=128){s=i;break}for(let i=0;i<512;i++){const x=i/511*sc.width,y=a[s+i]/255*sc.height;i?g.lineTo(x,y):g.moveTo(x,y)}}else{g.moveTo(0,sc.height/2);g.lineTo(sc.width,sc.height/2)}g.stroke();
+function draw(){const r=sc.getBoundingClientRect(),k=devicePixelRatio||1;if(sc.width!=Math.round(r.width*k)||sc.height!=Math.round(r.height*k)){sc.width=Math.round(r.width*k);sc.height=Math.round(r.height*k)}g.clearRect(0,0,sc.width,sc.height);g.strokeStyle='#00bfa5';g.lineWidth=2.5*k;g.shadowColor='#00bfa5';g.shadowBlur=on?10*k:0;g.beginPath();
+if(on&&an){const a=new Uint8Array(an.fftSize);an.getByteTimeDomainData(a);let s=0;for(let i=1;i<a.length/2;i++)if(a[i-1]<128&&a[i]>=128){s=i;break}for(let i=0;i<512;i++){const x=i/511*sc.width,y=(.5+(a[s+i]/255-.5)*1.8)*sc.height;i?g.lineTo(x,y):g.moveTo(x,y)}}else{g.globalAlpha=.4;g.moveTo(0,sc.height/2);g.lineTo(sc.width,sc.height/2)}g.stroke();g.globalAlpha=1;
 if(on&&sw()&&cyc.length){const t=ctx.currentTime;let c=cyc[0];cyc.forEach(x=>{if(x.s<=t)c=x});const p=cl((t-c.s)/(c.e-c.s),0,1),f=c.k=='log'?c.a*Math.pow(c.b/c.a,p):c.a+(c.b-c.a)*p;$('fr').textContent=fx1(f);$('nt').textContent=note(f);$('pb').style.width=p*100+'%'}
 else if(on&&D.mode=='noise'){$('fr').textContent='—';$('nt').textContent=D.noise}
 requestAnimationFrame(draw)}
